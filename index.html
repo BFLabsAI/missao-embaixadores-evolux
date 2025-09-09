@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano de Lançamento: Missão Embaixadores Evolux</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Exo+2:wght@700;800&display=swap');
+
+        :root {
+            --navy-blue: #0A192F;
+            --neon-blue: #64FFDA;
+            --light-blue: #A8B2D1;
+            --slate: #8892b0;
+            --white: #E6F1FF;
+            --bg-light: #F8F9FA;
+            --border-light: #dee2e6;
+            --dark-card: #112240;
+            --gold: #FFD700;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-light);
+            color: #333;
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        /* --- Header com Partículas --- */
+        .header {
+            position: relative;
+            background-color: var(--navy-blue);
+            color: var(--white);
+            padding: 100px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--neon-blue);
+            overflow: hidden;
+        }
+
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-family: 'Exo 2', sans-serif;
+            font-size: 2.5em;
+            font-weight: 800;
+            text-shadow: 0 0 20px rgba(100, 255, 218, 0.7);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            color: var(--light-blue);
+            margin-top: 15px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease-out 0.5s;
+        }
+        
+        .main-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content-wrapper {
+            width: 100%;
+            padding: 20px;
+        }
+        
+        .project-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            background: var(--white);
+            padding: 20px;
+            margin: -50px auto 0 auto;
+            position: relative;
+            z-index: 10;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-light);
+            max-width: 95%;
+        }
+
+        .meta-item {
+            text-align: center;
+        }
+        
+        .meta-item strong {
+            display: block;
+            color: var(--navy-blue);
+            font-size: 0.8em;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            font-family: 'Exo 2', sans-serif;
+            font-size: 2em;
+            color: var(--navy-blue);
+            margin-top: 60px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        h2 .section-icon {
+            stroke: var(--navy-blue);
+            transition: transform 0.3s ease;
+        }
+        
+        h2:hover .section-icon {
+            transform: rotate(-10deg) scale(1.1);
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding: 25px;
+            background: var(--bg-light);
+            border-radius: 12px;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-dark {
+            background-color: var(--navy-blue);
+            color: var(--white);
+            box-shadow: 0 10px 30px rgba(10, 25, 47, 0.5);
+            background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .section-dark h2, .section-dark h3, .section-dark .card-title, .section-dark h4 {
+            color: var(--white);
+        }
+        
+        .section-dark h2 .section-icon {
+            stroke: var(--neon-blue);
+        }
+        
+        .section-dark .card {
+            background-color: var(--dark-card);
+            border: 1px solid #233554;
+            color: var(--light-blue);
+        }
+        
+        .section-dark .card-title {
+            color: var(--neon-blue);
+        }
+        
+        .section-dark blockquote {
+            border-left-color: var(--neon-blue);
+            color: var(--light-blue);
+        }
+
+        h3 {
+            font-size: 1.4em;
+            color: var(--navy-blue);
+            margin-bottom: 20px;
+        }
+
+        ul { list-style-type: none; padding: 0; }
+        ul li {
+            background: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" fill="none" stroke="%2364FFDA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>') no-repeat left 5px;
+            padding-left: 35px;
+            margin-bottom: 12px;
+            font-size: 1em;
+        }
+        
+        blockquote {
+            border-left: 4px solid var(--navy-blue);
+            padding-left: 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #555;
+        }
+
+        strong { color: var(--navy-blue); }
+        .section-dark strong { color: var(--neon-blue); }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        .card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+            border-left: 4px solid var(--neon-blue);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(100, 255, 218, 0.4);
+        }
+
+        .card-title {
+            font-weight: 700;
+            color: var(--navy-blue);
+            font-size: 1.2em;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        /* --- Timeline --- */
+        .timeline { position: relative; padding: 20px 0; }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px; top: 0; bottom: 0; width: 4px;
+            background: linear-gradient(to bottom, var(--neon-blue), var(--navy-blue));
+            border-radius: 2px;
+        }
+        .timeline-item { position: relative; padding-left: 50px; margin-bottom: 40px; }
+        .timeline-item:last-child { margin-bottom: 0; }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 3px; top: 5px; width: 28px; height: 28px;
+            border-radius: 50%;
+            background: var(--dark-card);
+            border: 4px solid var(--neon-blue);
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+        .timeline-item:hover::before { transform: scale(1.2); }
+        .timeline-content {
+            background-color: var(--dark-card);
+            padding: 25px; border-radius: 8px; border: 1px solid #233554;
+        }
+        .timeline-title { font-weight: bold; color: var(--neon-blue); font-size: 1.2em; }
+        .timeline-subtitle { display: block; font-size: 0.9em; color: var(--light-blue); margin-bottom: 10px; }
+        
+        /* --- Navegação --- */
+        .nav-menu {
+            position: fixed;
+            top: 0; left: -100%;
+            width: 250px;
+            height: 100%;
+            background-color: var(--navy-blue);
+            padding-top: 80px;
+            transition: left 0.3s ease-in-out;
+            z-index: 998;
+        }
+        .nav-menu.active { left: 0; }
+        .nav-menu ul { list-style: none; padding: 20px; }
+        .nav-menu ul li { padding: 0; margin-bottom: 15px; background: none; }
+        .nav-menu ul li a {
+            color: var(--light-blue); text-decoration: none; font-size: 1.1em;
+            transition: color 0.3s, padding-left 0.3s;
+        }
+        .nav-menu ul li a.active, .nav-menu ul li a:hover {
+            color: var(--neon-blue); font-weight: bold; padding-left: 10px;
+        }
+        .nav-toggle {
+            position: fixed;
+            top: 20px; right: 20px; z-index: 999;
+            background: var(--navy-blue); border: 1px solid var(--neon-blue);
+            color: var(--neon-blue); width: 40px; height: 40px;
+            border-radius: 5px; display: flex; flex-direction: column; 
+            justify-content: space-around; align-items: center; padding: 8px; cursor: pointer;
+        }
+        .nav-toggle .bar { width: 100%; height: 2px; background: var(--neon-blue); transition: all 0.3s; }
+        .nav-toggle.active .bar:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .nav-toggle.active .bar:nth-child(2) { opacity: 0; }
+        .nav-toggle.active .bar:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+
+        footer {
+            text-align: center; padding: 40px 20px; margin-top: 50px;
+            background-color: var(--navy-blue); color: var(--light-blue);
+            border-top: 5px solid var(--neon-blue);
+        }
+        footer p { margin: 5px 0; }
+
+        /* --- Animações --- */
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- Media Queries (Desktop) --- */
+        @media (min-width: 768px) {
+            .header h1 { font-size: 3.5em; }
+            .header p { font-size: 1.3em; }
+            h2 { font-size: 2.5em; }
+            .project-meta { grid-template-columns: repeat(4, 1fr); max-width: 80%; }
+            .grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+        }
+
+        @media (min-width: 1024px) {
+            .nav-toggle { display: none; }
+            .nav-menu { left: 0; width: 280px; position: sticky; top: 0; height: 100vh; flex-shrink: 0; }
+            .main-container { flex-direction: row; }
+            .content-wrapper { flex-grow: 1; }
+        }
+    </style>
+</head>
+<body>
+    
+    <button class="nav-toggle" id="nav-toggle">
+        <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+    </button>
+    
+    <div class="main-container">
+        <nav class="nav-menu" id="nav-menu">
+            <ul>
+                <li><a href="#conceito" class="nav-link active">1. Conceito e Narrativa</a></li>
+                <li><a href="#recompensas" class="nav-link">2. Estrutura de Recompensas</a></li>
+                <li><a href="#estrategia" class="nav-link">3. Estratégia de Divulgação</a></li>
+                <li><a href="#fase1" class="nav-link">4. Fase 1: Pré-Evento</a></li>
+                <li><a href="#fase2" class="nav-link">5. Fase 2: Durante o Evento</a></li>
+                <li><a href="#fase3" class="nav-link">6. Fase 3: Pós-Evento</a></li>
+                <li><a href="#linhas-editoriais" class="nav-link">7. Linhas Editoriais (Grupo)</a></li>
+                <li><a href="#cadencia-individual" class="nav-link">8. Cadência Individual</a></li>
+            </ul>
+        </nav>
+
+        <div class="content-wrapper">
+            <header class="header">
+                <div id="particles-js"></div>
+                <div class="header-content">
+                    <h1>Missão Embaixadores Evolux</h1>
+                    <p>Plano de Lançamento e Engajamento</p>
+                </div>
+            </header>
+        
+            <div class="container">
+                <div class="project-meta">
+                    <div class="meta-item"><strong>CLIENTE</strong><span>Clínica Evolux</span></div>
+                    <div class="meta-item"><strong>EVENTO</strong><span>1 Ano na Velocity</span></div>
+                    <div class="meta-item"><strong>DATA</strong><span>Setembro, 2025</span></div>
+                    <div class="meta-item"><strong>PLATAFORMA</strong><span>Bonux</span></div>
+                </div>
+
+                <section class="section section-dark" id="conceito">
+                    <h2>
+                        <svg class="section-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+                        1. Conceito e Narrativa do Programa
+                    </h2>
+                    <p>A base do sucesso desta campanha é a narrativa. Não estamos apenas pedindo indicações; estamos convidando os pacientes de maior sucesso para um círculo interno, reconhecendo a jornada deles e dando-lhes o poder de transformar outras vidas.</p>
+                    
+                    <h3>Narrativa Central (Discurso do Dr. João Paulo)</h3>
+                    <blockquote>
+                        "Há um ano, a Clínica Evolux nasceu de um sonho: não apenas tratar, mas transformar vidas. Hoje, olhando para cada um de vocês aqui, eu vejo esse sonho realizado. Vocês são a prova viva do que é possível quando unimos ciência, dedicação e a vontade de evoluir. A jornada de vocês inspira tantas pessoas que hoje queremos oficializar isso. Queremos convidar vocês para a <strong>Missão Embaixadores Evolux</strong>.<br><br>Ser um embaixador não é sobre indicar um serviço. É sobre estender a mão para alguém que você ama e que está passando pelas mesmas dores que você já superou. É sobre dar a eles o mesmo caminho para a transformação que você encontrou aqui. E, claro, queremos recompensar vocês por essa confiança, não com simples descontos, mas com o que temos de melhor: mais saúde, mais performance e mais cuidado."
+                    </blockquote>
+                </section>
+
+                <section class="section" id="recompensas">
+                    <h2>
+                        <svg class="section-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"></path><path d="M20 12v4h-4"></path><path d="M4 12v4h4"></path><path d="M18.37 7.63L12 14l-6.37-6.37"></path></svg>
+                        2. Estrutura de Recompensas
+                    </h2>
+                    <p>O foco é em benefícios que aprofundam a experiência do cliente com a clínica, oferecendo valor real e aspiracional.</p>
+                    <div class="grid">
+                        <div class="card">
+                            <h3 class="card-title">Nível 1: Embaixador Bronze (1 Indicação)</h3>
+                            <p><strong>Prêmio:</strong> "Boost de Performance"</p>
+                            <p>O embaixador <strong>escolhe UMA</strong> das seguintes opções:</p>
+                            <ul>
+                                <li>1 sessão de Injetáveis Vitamínicos.</li>
+                                <li>1 Quick Protocol personalizado.</li>
+                                <li>1 suplemento selecionado pelo Dr. João Paulo.</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h3 class="card-title">Nível 2: Embaixador Prata (3 Indicações)</h3>
+                            <p><strong>Prêmio:</strong> "Protocolo Evolux Start"</p>
+                            <p><strong>Componentes:</strong></p>
+                             <ul>
+                                <li>1 mês de protocolo de emagrecimento ou performance.</li>
+                                <li>Consulta com Dr. João Paulo e nutricionista.</li>
+                                <li>Aplicação de 1 dose inicial do medicamento-chave.</li>
+                                <li>Acesso prioritário na agenda.</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h3 class="card-title">Nível 3: Embaixador Ouro (5 Indicações)</h3>
+                            <p><strong>Prêmio:</strong> "Protocolo Evolux Master"</p>
+                            <p><strong>Componentes:</strong></p>
+                             <ul>
+                                <li>3 meses de protocolo completo.</li>
+                                <li>Acompanhamento trimestral completo.</li>
+                                <li>Fornecimento do medicamento para os 3 meses.</li>
+                                <li>Sessões de injetáveis vitamínicos durante o período.</li>
+                                <li>Acesso direto à comunidade VIP.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section section-dark" id="estrategia">
+                    <h2>
+                        <svg class="section-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                        3. Estratégia de Divulgação e Engajamento
+                    </h2>
+                    <p>A estratégia é dividida em três fases críticas para garantir o máximo impacto: antes, durante e após o evento de lançamento.</p>
+                </section>
+
+                <section class="section" id="fase1">
+                     <h2>
+                        <svg class="section-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.92 15.61A10 10 0 1 1 12 2a10 10 0 0 1 8.92 13.61z"></path><path d="M12 8v4l2 2"></path></svg>
+                        4. Fase 1: Pré-Evento
+                    </h2>
+                     <h3>Gerando Desejo e Exclusividade</h3>
+                     <div class="grid">
+                        <div class="card">
+                            <h4 class="card-title">Convites Exclusivos</h4>
+                            <p>Enviar convites físicos ou digitais personalizados para os "principais clientes". A linguagem deve ser de celebração e exclusividade ("Você é parte essencial da nossa história...").</p>
+                        </div>
+                        <div class="card">
+                            <h4 class="card-title">Teasers Sutis</h4>
+                            <p>Na semana do evento, postar stories ou mensagens no grupo falando sobre a comemoração de 1 ano e mencionando que "uma novidade especial será revelada para os nossos maiores parceiros".</p>
+                        </div>
+                     </div>
+                </section>
+                
+                <section class="section" id="fase2">
+                    <h2>
+                        <svg class="section-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                        5. Fase 2: Durante o Evento
+                    </h2>
+                     <h3>O Lançamento Impactante</h3>
+                     <div class="grid">
+                        <div class="card">
+                            <h4 class="card-title">Apresentação Emocional</h4>
+                            <p>O Dr. João Paulo faz a apresentação usando a "Narrativa Central" definida. O foco é em propósito e comunidade, não em vendas.</p>
+                        </div>
+                        <div class="card">
+                            <h4 class="card-title">QR Code para Cadastro</h4>
+                            <p>Apresentar um QR code no telão que leva diretamente para a página de cadastro do Bonux, facilitando a adesão imediata.</p>
+                        </div>
+                        <div class="card">
+                            <h4 class="card-title">Bônus de Ativação Imediata</h4>
+                            <p>Oferecer um pequeno bônus extra (ex: um e-book de receitas) para todos que se cadastrarem durante o evento. Isso cria um pico de ação.</p>
+                        </div>
+                        <div class="card">
+                            <h4 class="card-title">Networking Direcionado</h4>
+                            <p>A equipe da clínica e o Dr. JP circulam pelo evento tirando dúvidas e incentivando o cadastro pessoalmente.</p>
+                        </div>
+                     </div>
+                </section>
+
+                <section class="section section-dark" id="fase3">
+                    <h2>
+                        <svg class="section-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                        6. Fase 3: Pós-Evento
+                    </h2>
+                     <h3>Ativação e Engajamento Contínuo</h3>
+                     <p>Esta fase é dividida em duas frentes de comunicação simultâneas e distintas: a Comunidade no WhatsApp, com um framework de conteúdo flexível, e Disparos Individuais, com uma cadência estratégica de 15 dias.</p>
+                </section>
+
+                <section class="section" id="linhas-editoriais">
+                    <h2>
+                        <svg class="section-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline></svg>
+                        7. Framework de Conteúdo (Grupo WhatsApp)
+                    </h2>
+                    <p>Um guia de 8 linhas editoriais para manter o grupo engajado de forma flexível.</p>
+                    <div class="grid">
+                        <div class="card"><h4 class="card-title">1. Lançamento & Chamada Principal</h4><p>Anunciar a campanha e fornecer o link de ação. Ex: Vídeo do evento e link de cadastro.</p></div>
+                        <div class="card"><h4 class="card-title">2. Prova Social & Reconhecimento</h4><p>Mostrar que o programa está ativo e pessoas estão ganhando. Ex: Card "Mural da Fama".</p></div>
+                        <div class="card"><h4 class="card-title">3. Desejo & Bastidores</h4><p>Aumentar o valor percebido dos prêmios. Ex: Foto dos kits de suplementos sendo preparados.</p></div>
+                        <div class="card"><h4 class="card-title">4. Ganchos & Provocações</h4><p>Despertar a cobiça pelos prêmios. Ex: "Já pensou em ter seu suplemento favorito de graça?".</p></div>
+                        <div class="card"><h4 class="card-title">5. Valor & Educação</h4><p>Aprofundar o conhecimento sobre os benefícios. Ex: Vídeo do Dr. JP explicando um dos prêmios.</p></div>
+                        <div class="card"><h4 class="card-title">6. Facilitação & Dicas</h4><p>Remover barreiras e dar ferramentas para indicar. Ex: "Dica: A melhor pessoa para indicar é quem elogiou seu resultado."</p></div>
+                        <div class="card"><h4 class="card-title">7. Engajamento & Interação</h4><p>Manter o grupo ativo e coletar feedback. Ex: Enquetes ou sessão de Perguntas e Respostas.</p></div>
+                        <div class="card"><h4 class="card-title">8. Exclusividade & Pertencimento</h4><p>Reforçar o status de fazer parte de um grupo seleto. Ex: "Ser um Embaixador é fazer parte de um círculo de transformadores."</p></div>
+                    </div>
+                </section>
+
+                <section class="section section-dark" id="cadencia-individual">
+                    <h2>
+                        <svg class="section-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                         8. Cadência de Disparos Individuais (15 dias)
+                    </h2>
+                    <div class="timeline">
+                        <div class="timeline-item"><div class="timeline-content"><div class="timeline-title">Dia 0</div><span class="timeline-subtitle">Público: Convidados do evento</span><p>"Obrigado por celebrar conosco! (...) Aqui está seu acesso para entrar na Missão Embaixadores Evolux..."</p></div></div>
+                        <div class="timeline-item"><div class="timeline-content"><div class="timeline-title">Dia 1</div><span class="timeline-subtitle">Público: Base geral de pacientes</span><p>"Olá [Nome]! Ontem celebramos 1 ano e lançamos algo especial (...) te convidamos a se tornar um embaixador..."</p></div></div>
+                        <div class="timeline-item"><div class="timeline-content"><div class="timeline-title">Dia 3</div><span class="timeline-subtitle">Público: Não cadastrados</span><p>"Olá [Nome], tudo bem? Passando para lembrar do convite para a Missão Embaixadores Evolux. Sua jornada é uma inspiração..."</p></div></div>
+                        <div class="timeline-item"><div class="timeline-content"><div class="timeline-title">Dia 5</div><span class="timeline-subtitle">Público: Cadastrados que não indicaram</span><p>"Oi [Nome]! Vi que você já faz parte da Missão! 🎉 Só passando para lembrar que sua jornada como transformador de vidas já começou..."</p></div></div>
+                        <div class="timeline-item"><div class="timeline-content"><div class="timeline-title">Dia 7</div><span class="timeline-subtitle">Público: Não cadastrados (com prova social)</span><p>"[Nome], vimos que alguns dos seus colegas já entraram para a Missão e os primeiros prêmios já foram entregues! Não queríamos que você ficasse de fora..."</p></div></div>
+                        <div class="timeline-item"><div class="timeline-content"><div class="timeline-title">Dia 10</div><span class="timeline-subtitle">Público: Cadastrados que não indicaram (com dica)</span><p>"Oi [Nome]! Pensando em quem indicar? Uma boa dica é lembrar daquela pessoa que sempre comenta sobre a sua transformação..."</p></div></div>
+                        <div class="timeline-item"><div class="timeline-content"><div class="timeline-title">Dia 13</div><span class="timeline-subtitle">Público: Não cadastrados (último lembrete)</span><p>"[Nome], só um último lembrete sobre a Missão Embaixadores. O programa continua ativo, mas estamos encerrando nossa fase de lançamento..."</p></div></div>
+                        <div class="timeline-item"><div class="timeline-content"><div class="timeline-title">Dia 15</div><span class="timeline-subtitle">Público: Cadastrados que não indicaram (encerramento do ciclo)</span><p>"Olá [Nome]! Nossa fase de lançamento foi um sucesso. (...) Lembre-se que o programa é contínuo. Sua próxima indicação pode garantir um protocolo completo para você."</p></div></div>
+                    </div>
+                </section>
+            </div>
+        
+            <footer>
+                <p><strong>Plano de Lançamento: Missão Embaixadores Evolux</strong></p>
+                <p>&copy; 2025 Clínica Evolux. Todos os direitos reservados.</p>
+            </footer>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (document.getElementById('particles-js')) {
+            particlesJS('particles-js', {
+                "particles": {
+                    "number": { "value": 80, "density": { "enable": true, "value_area": 800 } }, "color": { "value": "#64FFDA" },
+                    "shape": { "type": "circle" }, "opacity": { "value": 0.5, "random": false }, "size": { "value": 3, "random": true },
+                    "line_linked": { "enable": true, "distance": 150, "color": "#A8B2D1", "opacity": 0.4, "width": 1 },
+                    "move": { "enable": true, "speed": 4, "direction": "none", "out_mode": "out" }
+                },
+                "interactivity": { "events": { "onhover": { "enable": true, "mode": "repulse" }, "onclick": { "enable": true, "mode": "push" } },
+                "modes": { "repulse": { "distance": 100 }, "push": { "particles_nb": 4 } } },
+            });
+        }
+        
+        const navToggle = document.getElementById('nav-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        if (navToggle && navMenu) {
+            navToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                navToggle.classList.toggle('active');
+            });
+        }
+        
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 1024) {
+                    navMenu.classList.remove('active');
+                    navToggle.classList.remove('active');
+                }
+            });
+        });
+
+        const sections = document.querySelectorAll('section[id]');
+        const sectionObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { root: null, rootMargin: '0px', threshold: 0.1 });
+
+        sections.forEach(section => sectionObserver.observe(section));
+
+        const navObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${id}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, { rootMargin: '-30% 0px -70% 0px' });
+        sections.forEach(section => navObserver.observe(section));
+    });
+    </script>
+</body>
+</html>
+
